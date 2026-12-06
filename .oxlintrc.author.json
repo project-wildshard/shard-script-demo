@@ -1,0 +1,7 @@
+{
+  // The author lint: every rule is in the sdk's base (@wildshard/sdk/lint/author.json); a shard turns none off.
+  "extends": ["./node_modules/@wildshard/sdk/lint/author.json"],
+  // oxlint does not inherit ignorePatterns through extends.
+  "ignorePatterns": ["**/*.generated.*", "node_modules/", "out/", "dist/", "public/", "src/static/", "docs/"],
+  "overrides": []
+}

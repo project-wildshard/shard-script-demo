@@ -1,0 +1,5 @@
+node_modules/
+# Build output: the built folder and <slug>.shardfile. Never commit it.
+out/
+tmp/
+.DS_Store
