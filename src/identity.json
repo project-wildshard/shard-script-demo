@@ -1,1 +1,7 @@
-{"author":"Local author","name":"Script Demo","revision":1,"seed":1,"slug":"script-demo"}
+{
+  "author": "Local author",
+  "name": "Script Demo",
+  "revision": 1,
+  "seed": 1,
+  "slug": "script-demo"
+}

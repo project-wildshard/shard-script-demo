@@ -1,5 +1,21 @@
 node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+# Plan worktrees live at .worktrees/<slug> on plan/<slug> (J221, J240, DEV-SPEED DS11); every repo tool
+# skips them too (src/scripts/.kit/worktree-ignore.mjs, guarded by src/test/.kit/worktree-guard.test.mjs).
+/.worktrees/
+/.owner
+
+# Scratch (AGENTS.md: ./tmp/<task>) and the session brief's tmp/.disk-line cache; never tracked.
+tmp/
+
+# From `wildshard new`.
 # Build output: the built folder and <slug>.shardfile. Never commit it.
 out/
-tmp/
-.DS_Store
