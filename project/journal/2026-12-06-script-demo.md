@@ -37,3 +37,8 @@
   change; the speed and turn fields start at the stroll (STROLL), so
   a start sends only the move and a first call one field.
 - The hero is captured from the served build (`wildshard hero`).
+
+- The demo moves to sdk 0.9.17 and format 0.86.0 (`wildshard upgrade`),
+  the release with v2 decisions: its own pins now build what staging
+  holds, and the upgrade re-stamped the hero (the world it shows is
+  unchanged).
