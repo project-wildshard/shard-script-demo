@@ -5,6 +5,8 @@
 // past the leash; the steer move (demo.ts) drives the body from the yaw, speed and turn written here. `combo` (0 to 3,
 // 3 while bolting) is the field the ring's view program lights the dummy from (ringView.as).
 // ring-a.as and ring-b.as are the same source but for the generated bindings each imports (one per decision row).
+// A call writes a field only when it changes (the heading each call, the gait and combo when they change), so 40 dummies
+// calling together stay inside the platform's 128 commands a tick.
 import { Clock, Move, Field, State, Params, Do, Read, Input } from './generated/scriptDemoRingBDecision'
 
 const TAU: f64 = 6.283185307179586
@@ -19,8 +21,16 @@ function wrap(angle: f64): f64 {
 
 function drive(self: i32, speed: f64, turn: f64): void {
   Do.field(self, Field.yaw, State.heading)
+  if (speed == State.gait) return
+  State.gait = speed
   Do.field(self, Field.speed, speed)
   Do.field(self, Field.turn, turn)
+}
+
+function show(self: i32, combo: i32): void {
+  if (combo == State.shown) return
+  State.shown = combo
+  Do.field(self, Field.combo, f64(combo))
 }
 
 /** Attack presses this call from the nearest seat, swung within reach and aimed at the dummy at (x, z). */
@@ -41,8 +51,10 @@ export function onStart(): void {
   State.combo = 0
   State.idle = 0
   State.flee = 0
+  // the speed, turn and combo fields start at the stroll and 0 (demo.ts STROLL): a start sends only the move
+  State.gait = Params.stroll
+  State.shown = 0
   Do.move(Clock.self, Move.steer)
-  drive(Clock.self, Params.stroll, 1.5)
 }
 
 export function onTick(dt: f64): void {
@@ -63,14 +75,14 @@ export function onTick(dt: f64): void {
   }
   if (State.flee > 0) {
     State.flee = Math.max(0, State.flee - dt)
-    Do.field(self, Field.combo, 3)
+    show(self, 3)
     drive(self, Params.flee, 6)
     return
   }
   const hx = Params.homeX - x, hz = Params.homeZ - z
   if (hx * hx + hz * hz > Params.leash * Params.leash) State.heading = Math.atan2(hx, hz)
   else State.heading = wrap(State.heading + (Read.random() - 0.5) * 0.6)
-  Do.field(self, Field.combo, f64(State.combo))
+  show(self, State.combo)
   drive(self, Params.stroll * (1 + 0.25 * f64(State.combo)), 1.5)
 }
 

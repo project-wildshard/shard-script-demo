@@ -25,3 +25,15 @@
   shared-state rows, so `shard.ts` adds yaw, speed, turn and combo
   (7101 to 7104). Then the build is green: two v2 sim rows with inputs
   and the ring view module, a 2.6 MB shardfile.
+
+## The cook's command quota (WASM-HOST H14, later on 12-06)
+
+- The first staging upload was refused: "Headless decision call
+  failed". A local cook run (engine runCookJob on the built folder)
+  showed binding 26 refused with "Decision command quota" at tick 6:
+  all 40 dummies are called on the same 10 Hz tick, and each wrote
+  yaw, speed, turn and combo, 160 commands past the 128 a tick.
+- A call now writes its heading, and its gait and combo only when they
+  change; the speed and turn fields start at the stroll (STROLL), so
+  a start sends only the move and a first call one field.
+- The hero is captured from the served build (`wildshard hero`).

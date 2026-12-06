@@ -24,7 +24,10 @@ export const spawnId = (ring: Ring, index: number): string =>
 /** A ring's spawn group. */
 export const groupId = (ring: Ring): string => `script-demo.ring-${ring.ring}`
 
-/** The mover: the decision writes yaw, speed and turn each call; the steer move drives the body from them. */
+/** A dummy's stroll: its speed and turn fields start here (`shard.ts`), so a first call writes only its heading. */
+export const STROLL = { speed: 1.6, turn: 1.5 } as const
+
+/** The mover: the decision writes yaw each call, speed and turn when they change; the steer move drives the body from them. */
 export const MOVES = [
   {
     id: 'script-demo.steer',
@@ -62,7 +65,7 @@ export function ringDecision(ring: Ring): Record<string, unknown> {
       homeX: ring.home[0],
       homeZ: ring.home[1],
       leash: RING_RADIUS,
-      stroll: 1.6,
+      stroll: STROLL.speed,
       flee: 6.5,
       fleeFor: 1.2,
       reach: 4,
@@ -100,6 +103,23 @@ export function ringDecision(ring: Ring): Record<string, unknown> {
         default: 0,
         min: 0,
         max: 10,
+        scope: 'actor',
+      },
+      // the speed and combo last written (the fields' own defaults at the start), so a call writes only what changed
+      {
+        name: 'gait',
+        type: 'f64',
+        default: STROLL.speed,
+        min: 0,
+        max: 10,
+        scope: 'actor',
+      },
+      {
+        name: 'shown',
+        type: 'i32',
+        default: 0,
+        min: 0,
+        max: 3,
         scope: 'actor',
       },
     ],

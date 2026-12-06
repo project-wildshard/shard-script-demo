@@ -4,7 +4,7 @@ import { emitPlatformSections } from '@wildshard/sdk/platformSections'
 import { defineShard, type SceneShard } from '@wildshard/sdk/scene/shard'
 
 import identity from '../identity.json' with { type: 'json' }
-import { MOVES, RINGS, VIEW, ringDecision, ringView } from './demo'
+import { MOVES, RINGS, STROLL, VIEW, ringDecision, ringView } from './demo'
 import { buildWorld } from './world'
 
 import type { DecisionScripts } from '@wildshard/format/decisionScripts'
@@ -34,7 +34,7 @@ const FIELDS = [
     privacy: 'public',
     min: 0,
     max: 10,
-    default: 0,
+    default: STROLL.speed,
   },
   {
     id: 7103,
@@ -43,7 +43,7 @@ const FIELDS = [
     privacy: 'public',
     min: -10,
     max: 10,
-    default: 0,
+    default: STROLL.turn,
   },
   {
     id: 7104,
