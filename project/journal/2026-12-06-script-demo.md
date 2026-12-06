@@ -14,3 +14,14 @@
   the library and sim budgets by the pages the modules hold.
 - Waits on format 0.85 (abi 2.0 rows with `inputs`) and an SDK that
   compiles abi 2.0 rows; with the rows left out the shard builds.
+
+## A local build on format 0.85 (2026-12-06)
+
+- Built on a local sharddev (format 0.85, the H8 Input namespace, and
+  abi '2.0' rows wired into the build) linked to this tree, sharing its
+  one copy of three (two copies fail the scene's TSL graph). Two
+  refusals: a standalone shard declares `buildOptions.asLineCeiling`
+  (256 here), and a decision's field aliases name public numeric
+  shared-state rows, so `shard.ts` adds yaw, speed, turn and combo
+  (7101 to 7104). Then the build is green: two v2 sim rows with inputs
+  and the ring view module, a 2.6 MB shardfile.

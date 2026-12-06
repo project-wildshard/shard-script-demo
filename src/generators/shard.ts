@@ -15,9 +15,50 @@ const DECISIONS = RINGS.map(ringDecision) as unknown as DecisionScripts
  *  page, and each decision row's on the sim (format `assetAdmission`). */
 const VIEW_MEMORY = VIEW.pages * 65536 * 2
 const DECISION_MEMORY = RINGS.length * 65536 * 2
+/** The per-dummy fields the decision rows write (`demo.ts` `fields`): the steer move reads yaw, speed and turn, the ring
+ *  views read combo. Public numeric shared-state rows name an actor's fields (format `buildDecisionRegistries`). */
+const FIELDS = [
+  {
+    id: 7101,
+    name: 'yaw',
+    type: 'f64',
+    privacy: 'public',
+    min: -4,
+    max: 4,
+    default: 0,
+  },
+  {
+    id: 7102,
+    name: 'speed',
+    type: 'f64',
+    privacy: 'public',
+    min: 0,
+    max: 10,
+    default: 0,
+  },
+  {
+    id: 7103,
+    name: 'turn',
+    type: 'f64',
+    privacy: 'public',
+    min: -10,
+    max: 10,
+    default: 0,
+  },
+  {
+    id: 7104,
+    name: 'combo',
+    type: 'i32',
+    privacy: 'public',
+    min: 0,
+    max: 3,
+    default: 0,
+  },
+] as const
 const scene = defineShard(identity, buildWorld, {
   extend: shard => ({
     ...shard,
+    state: { ...shard.state, shared: [...shard.state.shared, ...FIELDS] },
     budgets: {
       ...shard.budgets,
       library: {

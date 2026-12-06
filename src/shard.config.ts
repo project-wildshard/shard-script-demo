@@ -3,5 +3,7 @@
 import { shard } from './generators/shard'
 
 export const generate: typeof shard = shard
+/** The longest AssemblyScript file a decision row may compile (the rings' combo and mover). */
+export const buildOptions = { asLineCeiling: 256 }
 // oxlint-disable-next-line import/no-default-export -- The author CLI executes this project entry.
 export default generate
