@@ -1,0 +1,9 @@
+{
+  "script-demo": {
+    "version": "0.0.4",
+    "revision": 4,
+    "hash": "fbab159232ec37b4b3a980adc02cae8a5e4d62470d67e715195815f55e8e63b2",
+    "channel": "prod",
+    "commit": "74fdf4420a04ca4dc37257afdf9313011f4b6b15"
+  }
+}
