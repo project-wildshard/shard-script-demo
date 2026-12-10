@@ -33,10 +33,10 @@
   },
   "dependencies": {
     "@types/three": "0.186.0",
-    "@wildshard/cli": "0.10.5",
-    "@wildshard/format": "npm:@wildshard/shard-format@0.101.0",
-    "@wildshard/sdk": "0.10.5",
-    "@wildshard/sharddev": "npm:@wildshard/sdk@0.10.5",
+    "@wildshard/cli": "0.10.7",
+    "@wildshard/format": "npm:@wildshard/shard-format@0.109.0",
+    "@wildshard/sdk": "0.10.7",
+    "@wildshard/sharddev": "npm:@wildshard/sdk@0.10.7",
     "oxlint": "1.89.0",
     "three": "0.186.0"
   },
@@ -133,7 +133,7 @@
     "overrides": {
       "binaryen": "npm:@pre-bundled/binaryen@132.0.0-patch-1",
       "assemblyscript>binaryen": "npm:@pre-bundled/binaryen@131.0.0-nightly.20260721-patch-1",
-      "@wildshard/format": "npm:@wildshard/shard-format@0.101.0"
+      "@wildshard/format": "npm:@wildshard/shard-format@0.109.0"
     }
   },
   "binDependencies": {
@@ -144,6 +144,6 @@
   "binDependenciesInstaller": "pnpm",
   "binDependenciesProjectSettings": false,
   "wildshard": {
-    "migrated": "0.10.5"
+    "migrated": "0.10.7"
   }
 }
