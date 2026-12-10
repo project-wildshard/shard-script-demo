@@ -1,6 +1,6 @@
 {
   "name": "@wildshard/shard-script-demo",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "description": "Script Demo: a Wildshard shard.",
   "type": "module",
